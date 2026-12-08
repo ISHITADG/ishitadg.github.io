@@ -76,9 +76,11 @@ python scripts/fetch_publications.py
 ```
 
 This will:
-- Fetch all publications from your Google Scholar profile
-- Generate markdown files in `_publications/`
+- Fetch publications from your Google Scholar profile
+- Generate new markdown files in `_publications/` as unpublished drafts without overwriting existing entries
 - Create a JSON file with recent publications (last 3 months) in `_data/recent_publications.json`
+
+Before publishing a draft, verify its peer-reviewed venue, publication date, authors, and official proceedings or publisher link. Then remove `published: false`, add `peer_reviewed: true`, set `research_theme` to the corresponding topic ID in `_data/research_themes.yml`, and add a concise `short_title` for its tree node. Only verified entries are listed on the site; preprints, theses, and meeting abstracts are not included.
 
 **Note**: Google Scholar may block automated requests. If the scraper doesn't work, consider:
 - Using [SerpAPI](https://serpapi.com/google-scholar-api) for more reliable access

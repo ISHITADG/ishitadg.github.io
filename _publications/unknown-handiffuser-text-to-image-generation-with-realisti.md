@@ -1,5 +1,6 @@
 ---
 layout: publication
+published: false
 title: "Handiffuser: Text-to-image generation with realistic hand appearances"
 authors: "S Narasimhaswamy, U Bhattacharya, X Chen, I Dasgupta, S Mitra, M Hoai"
 venue: ""

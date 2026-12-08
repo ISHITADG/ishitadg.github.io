@@ -1,5 +1,6 @@
 ---
 layout: publication
+published: false
 title: "SmartEdit: Editing-driven Engagement Prediction and Enhancement of Short-Videos"
 authors: "S Gupta, I Dasgupta, S Petrangeli, S Sarkhel"
 venue: ""

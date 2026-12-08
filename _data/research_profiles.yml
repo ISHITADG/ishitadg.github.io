@@ -1,0 +1,29 @@
+- name: Google Scholar
+  description: Publications and citations
+  url: https://scholar.google.com/citations?hl=en&user=okBrMn8AAAAJ
+  icon: ai ai-google-scholar
+
+- name: DBLP
+  description: Computer science bibliography
+  url: https://dblp.org/pid/169/6218-2
+  icon: ai ai-dblp
+
+- name: Semantic Scholar
+  description: Papers and research connections
+  url: https://www.semanticscholar.org/author/2237426634
+  icon: ai ai-semantic-scholar
+
+- name: ORCID
+  description: Researcher identifier
+  url: https://orcid.org/0000-0002-6753-626X
+  icon: ai ai-orcid
+
+- name: OpenReview
+  description: Research and peer review
+  url: https://openreview.net/profile?id=~Ishita_Dasgupta3
+  icon: fa-solid fa-file-lines
+
+- name: GitHub
+  description: Code and projects
+  url: https://github.com/ISHITADG
+  icon: fa-brands fa-github

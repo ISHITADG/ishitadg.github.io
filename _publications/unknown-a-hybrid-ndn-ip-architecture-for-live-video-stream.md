@@ -2,17 +2,21 @@
 layout: publication
 title: "A hybrid NDN-IP architecture for live video streaming: A QoE analysis"
 authors: "I Dasgupta, S Shannigrahi, M Zink"
-venue: ""
-year: null
+venue: "IEEE International Symposium on Multimedia (ISM 2021)"
+year: 2021
+peer_reviewed: true
+research_theme: multimedia-systems
+short_title: "Hybrid NDN-IP Video Streaming"
 citations: 0
-link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=okBrMn8AAAAJ&sortby=pubdate&citation_for_view=okBrMn8AAAAJ:2osOgNQ5qMEC"
-date: 2024-01-01
+link: "https://ieeexplore.ieee.org/document/9665806"
+doi: "10.1109/ISM52913.2021.00032"
+date: 2021-11-01
 ---
 
 ## Abstract
 
-[Abstract will be added manually or fetched from another source]
+An analysis of live video streaming over a hybrid Named Data Networking and IP architecture, focusing on viewer quality of experience.
 
 ## Links
 
-- [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=okBrMn8AAAAJ&sortby=pubdate&citation_for_view=okBrMn8AAAAJ:2osOgNQ5qMEC)
+- [Published paper (IEEE Xplore)](https://ieeexplore.ieee.org/document/9665806)

@@ -4,10 +4,13 @@ title: "SmartEdit: Editing-driven Engagement Prediction and Enhancement of Short
 authors: "S Gupta, I Dasgupta, S Petrangeli, S Sarkhel"
 venue: "2025 IEEE International Conference on Multimedia and Expo (ICME)"
 year: 2025
+peer_reviewed: true
+research_theme: performance-grounded-understanding
+short_title: "SmartEdit"
 citations: 0
 link: "https://www.computer.org/csdl/proceedings-article/icme/2025/11209033/2beBnLiAcqA"
 image: "/assets/img/smartedit.png"
-date: 2025-07-01
+date: 2025-06-30
 ---
 
 ## Abstract

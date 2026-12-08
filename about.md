@@ -18,7 +18,11 @@ permalink: /about/
     
     <div class="bio-section" style="margin-bottom: 3rem;">
       <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.8; color: #b0b0b0;">
-        I am a Research Scientist 2 at Adobe Research, working on data-driven multimodal understanding and generation, advanced planning in Multimodal Large Language Models (MLLMs), and intelligent agents with dynamic planning capabilities. My research focuses on developing solutions that learn efficiently from data with applications in multimodal understanding and generation.
+        I am a Research Scientist 2 at Adobe Research, working on data-driven agents for multimodal content understanding, creation, modification, and evaluation. My research connects content and audience behavior with planning in Multimodal Large Language Models (MLLMs), with an emphasis on short-form video and creative workflows.
+      </p>
+
+      <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.8; color: #b0b0b0;">
+        My 2025&ndash;2026 publications span engagement-aware video editing (SmartEdit, ICME 2025), visual story ideation (VISIAR, ACL Findings 2025), coherent shot assembly (SKALD, ICCV 2025), and reliable language-model evaluation (NeurIPS 2025). Recent work includes learned hierarchical video planning (LoopEdit, ACM MM 2026), efficient on-device video-language pipelines (Atom, MMSys 2026), and cinematic multi-agent generation (CamPilot, REALM 2026 at EMNLP). See my <a href="{{ '/publications/' | relative_url }}" style="color: #a8c5e0;">peer-reviewed publications and issued patent</a>.
       </p>
       
       <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.8; color: #b0b0b0;">

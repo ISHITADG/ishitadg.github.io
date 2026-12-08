@@ -1,162 +1,105 @@
 ---
-layout: page
+layout: default
 title: Research
 permalink: /publications/
+body_class: research-dashboard-page
 ---
 
-<div class="publications-container" style="max-width: 1200px; margin: 0 auto; padding: 2rem 0;">
-  
-  <div class="publications-header" style="text-align: center; margin-bottom: 3rem;">
-    <h1 style="font-size: 2.2rem; color: #e8e8e8; margin-bottom: 1rem; font-weight: 400; letter-spacing: -0.5px;">Research</h1>
-    <div class="divider" style="width: 60px; height: 1px; background: #a8c5e0; margin: 0 auto;"></div>
-  </div>
+<link rel="stylesheet" href="{{ '/assets/css/research-dashboard.css' | relative_url }}">
 
-  <!-- Publications Section -->
-  <section id="publications-section" style="margin-bottom: 4rem;">
-    <h2 style="font-size: 1.8rem; color: #e8e8e8; margin-bottom: 2rem; border-left: 2px solid #a8c5e0; padding-left: 1rem; font-weight: 400;">
-      Publications
-    </h2>
+<div class="research-dashboard" data-research-explorer>
+  <header class="research-dashboard-header">
+    <div>
+      <h1>Research</h1>
+      <p>Data-driven agents for content understanding, creation &amp; improvement</p>
+    </div>
+    <a class="research-scholar-link" href="https://scholar.google.com/citations?hl=en&user=okBrMn8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+  </header>
 
-    <div class="publications-list" style="display: grid; gap: 2rem;">
-    {% assign sorted_pubs = site.publications | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
-    {% for pub in sorted_pubs limit: 5 %}
-    <div class="publication-card" style="background: #1a1a1a; padding: 2rem; border-radius: 4px; border: 1px solid #2a2a2a; display: grid; grid-template-columns: 200px 1fr; gap: 2rem; transition: border-color 0.3s;">
-      
-      <!-- Publication Image -->
-      <div class="publication-image" style="width: 200px; height: 200px; border-radius: 4px; overflow: hidden; background: #0f0f0f; display: flex; align-items: center; justify-content: center;">
-        {% if pub.image %}
-          <a href="{{ pub.url | relative_url }}" style="display: block; width: 100%; height: 100%; cursor: pointer;">
-            <img src="{{ pub.image | relative_url }}" alt="{{ pub.title }}" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
-          </a>
-        {% elsif pub.doi %}
-          <a href="{{ pub.url | relative_url }}" style="display: block; width: 100%; height: 100%; cursor: pointer;">
-            <img src="https://api.altmetric.com/v1/doi/{{ pub.doi }}/images/medium" alt="{{ pub.title }}" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s;" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color: #808080; font-size: 0.9rem; text-align: center; padding: 1rem;\'>No image available</div>';" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
-          </a>
-        {% elsif pub.link %}
-          <a href="{{ pub.url | relative_url }}" style="display: block; width: 100%; height: 100%; cursor: pointer; text-decoration: none;">
-            <div style="color: #808080; font-size: 0.9rem; text-align: center; padding: 1rem; display: flex; align-items: center; justify-content: center; height: 100%; transition: color 0.3s;" onmouseover="this.style.color='#a8c5e0'" onmouseout="this.style.color='#808080'">
-              <span style="opacity: 0.5;">📄</span>
-            </div>
-          </a>
-        {% else %}
-          <a href="{{ pub.url | relative_url }}" style="display: block; width: 100%; height: 100%; cursor: pointer; text-decoration: none;">
-            <div style="color: #808080; font-size: 0.9rem; text-align: center; padding: 1rem; display: flex; align-items: center; justify-content: center; height: 100%; transition: color 0.3s;" onmouseover="this.style.color='#a8c5e0'" onmouseout="this.style.color='#808080'">
-              <span style="opacity: 0.5;">📄</span>
-            </div>
-          </a>
-        {% endif %}
-      </div>
-      
-      <!-- Publication Content -->
-      <div class="publication-content" style="flex: 1;">
-        <h3 style="font-size: 1.3rem; color: #e8e8e8; margin-bottom: 0.5rem; font-weight: 400; line-height: 1.4;">
-          {{ pub.title }}
-        </h3>
-        <p style="color: #808080; margin-bottom: 0.4rem; line-height: 1.6; font-size: 0.95rem;">
-          {{ pub.authors }}
-        </p>
-        {% if pub.venue and pub.date %}
-          {% assign pub_month = pub.date | date: "%b" %}
-          <p style="color: #c4a8d8; font-weight: 400; margin-bottom: 1rem; font-size: 0.95rem;">
-            {{ pub.venue }}, {{ pub_month }} {{ pub.date | date: "%Y" }}
-          </p>
-        {% elsif pub.venue %}
-          <p style="color: #c4a8d8; font-weight: 400; margin-bottom: 1rem; font-size: 0.95rem;">{{ pub.venue }}</p>
-        {% elsif pub.date %}
-          {% assign pub_month = pub.date | date: "%b" %}
-          <p style="color: #c4a8d8; font-weight: 400; margin-bottom: 1rem; font-size: 0.95rem;">{{ pub_month }} {{ pub.date | date: "%Y" }}</p>
-        {% endif %}
-        
-        {% if pub.content %}
-          <div class="publication-abstract" style="color: #b0b0b0; line-height: 1.7; font-size: 0.9rem; margin-bottom: 1rem;">
-            {{ pub.content | markdownify | strip_html | truncatewords: 50 }}
-          </div>
-        {% endif %}
-        
-        <div class="publication-links" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          {% if pub.cvf %}
-          <a href="{{ pub.cvf }}" target="_blank" style="color: #a8c5e0; text-decoration: none; font-weight: 400; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
-            CVF →
-          </a>
-          {% endif %}
-          {% if pub.arxiv %}
-          <a href="{{ pub.arxiv }}" target="_blank" style="color: #a8c5e0; text-decoration: none; font-weight: 400; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
-            arXiv →
-          </a>
-          {% endif %}
-          {% if pub.link %}
-          <a href="{{ pub.link }}" target="_blank" style="color: #a8c5e0; text-decoration: none; font-weight: 400; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
-            Google Scholar →
-          </a>
-          {% endif %}
-          {% if pub.doi %}
-          <a href="https://doi.org/{{ pub.doi }}" target="_blank" style="color: #a8c5e0; text-decoration: none; font-weight: 400; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
-            DOI →
-          </a>
-          {% endif %}
-        </div>
-      </div>
-    </div>
-    {% endfor %}
-    
-    {% if sorted_pubs.size == 0 %}
-    <div style="text-align: center; padding: 3rem; color: #808080;">
-      <p>Publications are being loaded...</p>
-      <p style="font-size: 0.9rem; margin-top: 1rem;">
-        <a href="https://scholar.google.com/citations?hl=en&user=okBrMn8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" style="color: #a8c5e0; text-decoration: none;">
-          View all publications on Google Scholar →
-        </a>
-      </p>
-    </div>
-    {% endif %}
-    
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href="https://scholar.google.com/citations?hl=en&user=okBrMn8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" style="display: inline-block; padding: 10px 24px; background: transparent; border: 1px solid #a8c5e0; color: #a8c5e0; text-decoration: none; border-radius: 4px; font-weight: 400; transition: all 0.3s; font-size: 0.95rem;">
-        View All Publications on Google Scholar →
+  <div class="research-dashboard-body">
+    <aside class="research-modules" aria-label="Research modules">
+      {% for theme in site.data.research_themes %}
+      <a class="research-module-link" href="#{{ theme.id }}" data-research-topic aria-controls="{{ theme.id }}" aria-expanded="false">
+        <span class="research-module-stage">{{ theme.label | escape }}</span>
+        <span class="research-module-title">{{ theme.title | escape }}</span>
       </a>
+      {% endfor %}
+      <a class="research-module-link research-patent-link" href="#issued-patents" data-research-topic aria-controls="issued-patents" aria-expanded="false">
+        <span class="research-module-stage">Intellectual property</span>
+        <span class="research-module-title">Issued patent</span>
+      </a>
+    </aside>
+
+    <div class="research-workspace">
+      <section class="research-overview" data-research-overview aria-labelledby="research-overview-title">
+        <h2 id="research-overview-title">From evidence to better creative decisions.</h2>
+        <p>I study how multimodal agents can use performance data and human feedback to understand what works in content, guide creative decisions, and evaluate the results.</p>
+        <div class="research-feedback-loop" aria-label="Connected research directions">
+          {% assign core_themes = site.data.research_themes | where: "category", "core" %}
+          {% for theme in core_themes %}
+          <span>{{ theme.label | escape }}</span>
+          {% unless forloop.last %}<span class="research-flow-connector" aria-hidden="true">&rarr;</span>{% endunless %}
+          {% endfor %}
+        </div>
+        <p class="research-overview-note">Choose a module to explore its paper tree and previews. Supporting models, earlier systems research, and the issued patent are all available alongside the core directions.</p>
+      </section>
+
+      {% assign sorted_pubs = site.publications | where: "peer_reviewed", true | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
+      {% for theme in site.data.research_themes %}
+      {% assign theme_pubs = sorted_pubs | where: "research_theme", theme.id %}
+      <section id="{{ theme.id }}" class="research-module-panel" data-topic-panel aria-labelledby="{{ theme.id }}-title" hidden>
+        <header class="research-panel-header">
+          <h2 id="{{ theme.id }}-title">{{ theme.title | escape }}</h2>
+          <p>{{ theme.description | escape }}</p>
+        </header>
+        <div class="research-topic-layout">
+          <div class="research-tree">
+            <div class="research-tree-root">{{ theme.label | escape }}</div>
+            <ul class="research-tree-branches" aria-label="Papers in {{ theme.title | escape }}">
+              {% for pub in theme_pubs %}
+              <li>
+                <button type="button" class="research-paper-button" data-research-paper aria-controls="preview-{{ pub.url | slugify }}" aria-expanded="false" aria-label="Preview {{ pub.title | escape }}" title="{{ pub.title | escape }}">
+                  <span class="research-paper-title">{{ pub.short_title | escape }}</span>
+                  <span class="research-paper-venue">{{ pub.venue | escape }}, {{ pub.year }}</span>
+                </button>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="research-preview-column" aria-live="polite">
+            <div class="research-preview-prompt">
+              <span class="research-preview-symbol" aria-hidden="true">&#8598;</span>
+              <h3>Select a paper</h3>
+              <p>See its preview, authors, venue, and published-paper links here.</p>
+            </div>
+            {% for pub in theme_pubs %}
+            <div id="preview-{{ pub.url | slugify }}" data-paper-preview hidden>
+              {% include publication-card.html pub=pub %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+      {% endfor %}
+
+      <section id="issued-patents" class="research-module-panel" data-topic-panel aria-labelledby="issued-patents-title" hidden>
+        <header class="research-panel-header">
+          <h2 id="issued-patents-title">Issued patent</h2>
+          <p>Grounding AI assistant responses in contextual usage insights.</p>
+        </header>
+        <div class="research-patent-content">
+          <article class="patent-card">
+            <span class="patent-status">Granted November 11, 2025</span>
+            <h3>Enhancing artificial intelligence responses with contextual usage insights</h3>
+            <p class="patent-inventors">Akash Vivek Maharaj, Vaishnavi Muppala, Shivakumar Vaithyanathan, Manas Garg, Kenneth George Russell, <strong>Ishita Dasgupta</strong>, Anup Bandigadi Rao, Aleksander Pejcic</p>
+            <p class="patent-number">US12468746B2 &middot; Adobe Inc.</p>
+            <p>A system and method for enhancing AI assistant responses with contextual usage insights. The system determines whether to add contextual usage data to responses generated from application documentation, providing relevant context about how applications are being used.</p>
+            <a href="https://patents.google.com/patent/US12468746B2/en" target="_blank" rel="noopener noreferrer">View issued patent &rarr;</a>
+          </article>
+        </div>
+      </section>
     </div>
   </div>
-  </section>
-
-  <!-- Patents Section -->
-  <section id="patents-section">
-    <h2 style="font-size: 1.8rem; color: #e8e8e8; margin-bottom: 2rem; border-left: 2px solid #c4a8d8; padding-left: 1rem; font-weight: 400;">
-      Patents
-    </h2>
-    
-    <div class="patents-list" style="display: grid; gap: 2rem;">
-      <div class="patent-card" style="background: #1a1a1a; padding: 2rem; border-radius: 4px; border: 1px solid #2a2a2a; transition: border-color 0.3s;">
-        <h3 style="font-size: 1.3rem; color: #e8e8e8; margin-bottom: 0.5rem; font-weight: 400; line-height: 1.4;">
-          Enhancing artificial intelligence responses with contextual usage insights
-        </h3>
-        <p style="color: #808080; margin-bottom: 0.4rem; line-height: 1.6; font-size: 0.95rem;">
-          Akash Vivek Maharaj, Vaishnavi Muppala, Shivakumar Vaithyanathan, Manas Garg, Kenneth George Russell, <strong style="color: #e8e8e8;">Ishita Dasgupta</strong>, Anup Bandigadi Rao, Aleksander Pejcic
-        </p>
-        <p style="color: #c4a8d8; font-weight: 400; margin-bottom: 1rem; font-size: 0.95rem;">
-          US20250315460A1, Filed: Apr 2024, Published: Oct 2025
-        </p>
-        <p style="color: #b0b0b0; line-height: 1.7; font-size: 0.9rem; margin-bottom: 1rem;">
-          A system and method for enhancing AI assistant responses with contextual usage insights. The system determines whether to add contextual usage data to responses generated from application documentation, providing relevant context about how applications are being used.
-        </p>
-        <div class="patent-links" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="https://patents.google.com/patent/US20250315460A1/en" target="_blank" style="color: #a8c5e0; text-decoration: none; font-weight: 400; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
-            View Patent →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </div>
 
-<style>
-@media (max-width: 768px) {
-  .publication-card {
-    grid-template-columns: 1fr !important;
-  }
-  .publication-image {
-    width: 100% !important;
-    height: 200px !important;
-  }
-}
-</style>
+<script src="{{ '/assets/js/research-explorer.js' | relative_url }}" defer></script>

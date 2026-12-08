@@ -22,6 +22,31 @@ permalink: /news/
       <!-- Vertical Line -->
       <div class="timeline-line" style="position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: #2a2a2a;"></div>
       
+      <!-- 2026 -->
+      <div class="timeline-period" style="position: relative; margin-bottom: 2rem;">
+        <div class="timeline-dot" onclick="togglePeriod('2026')" style="position: absolute; left: 11px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #a8c5e0; border: 3px solid #0f0f0f; cursor: pointer; z-index: 10; transition: all 0.3s;"></div>
+        <div class="timeline-content-wrapper" style="margin-left: 50px;">
+          <div class="timeline-header" onclick="togglePeriod('2026')" style="cursor: pointer; margin-bottom: 1rem;">
+            <h3 style="font-size: 1.3rem; color: #e8e8e8; font-weight: 400; margin: 0;">2026</h3>
+          </div>
+          <div class="timeline-content" id="2026-content" style="display: block; padding-left: 1rem; border-left: 1px solid #2a2a2a; margin-left: 0.5rem;">
+            {% assign publications_2026 = site.publications | where: "peer_reviewed", true | where: "year", 2026 | sort: 'date' | reverse %}
+            {% for pub in publications_2026 %}
+            <div class="timeline-item" style="background: #1a1a1a; padding: 1.2rem; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #2a2a2a;">
+              <h4 style="font-size: 1.1rem; color: #e8e8e8; margin-bottom: 0.4rem; font-weight: 400; line-height: 1.4;">
+                {{ pub.title }}
+              </h4>
+              <p style="color: #808080; margin-bottom: 0.3rem; font-size: 0.9rem; line-height: 1.5;">{{ pub.authors }}</p>
+              <p style="color: #c4a8d8; font-weight: 400; font-size: 0.9rem; margin-bottom: 0.5rem;">{{ pub.venue }}, {{ pub.date | date: "%b %Y" }}</p>
+              <a href="{{ pub.link }}" target="_blank" style="color: #a8c5e0; text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
+                View Published Paper →
+              </a>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
       <!-- H2 2025 -->
       <div class="timeline-period" style="position: relative; margin-bottom: 2rem;">
         <div class="timeline-dot" onclick="togglePeriod('h2-2025')" style="position: absolute; left: 11px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: #a8c5e0; border: 3px solid #0f0f0f; cursor: pointer; z-index: 10; transition: all 0.3s;"></div>
@@ -30,7 +55,14 @@ permalink: /news/
             <h3 style="font-size: 1.3rem; color: #e8e8e8; font-weight: 400; margin: 0;">H2 2025</h3>
           </div>
           <div class="timeline-content" id="h2-2025-content" style="display: none; padding-left: 1rem; border-left: 1px solid #2a2a2a; margin-left: 0.5rem;">
-            {% assign all_pubs = site.publications | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
+            <div class="timeline-item" style="background: #1a1a1a; padding: 1.2rem; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #2a2a2a;">
+              <h4 style="font-size: 1.1rem; color: #e8e8e8; margin-bottom: 0.4rem; font-weight: 400; line-height: 1.4;">
+                U.S. Patent Granted: Contextual Usage Insights for AI Responses
+              </h4>
+              <p style="color: #c4a8d8; font-size: 0.9rem; margin-bottom: 0.5rem;">US12468746B2 &middot; November 11, 2025</p>
+              <a href="https://patents.google.com/patent/US12468746B2/en" target="_blank" style="color: #a8c5e0; text-decoration: none; font-size: 0.85rem;">View Issued Patent →</a>
+            </div>
+            {% assign all_pubs = site.publications | where: "peer_reviewed", true | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
             {% for pub in all_pubs %}
               {% assign pub_year = pub.date | date: '%Y' | plus: 0 %}
               {% assign pub_month = pub.date | date: '%m' | plus: 0 %}
@@ -87,7 +119,7 @@ permalink: /news/
             <h3 style="font-size: 1.3rem; color: #e8e8e8; font-weight: 400; margin: 0;">H1 2025</h3>
           </div>
           <div class="timeline-content" id="h1-2025-content" style="display: none; padding-left: 1rem; border-left: 1px solid #2a2a2a; margin-left: 0.5rem;">
-            {% assign all_pubs_h1 = site.publications | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
+            {% assign all_pubs_h1 = site.publications | where: "peer_reviewed", true | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
             {% for pub in all_pubs_h1 %}
               {% if pub.title contains "SmartEdit" %}
               <div class="timeline-item" style="background: #1a1a1a; padding: 1.2rem; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #2a2a2a;">
@@ -128,12 +160,12 @@ permalink: /news/
             <h3 style="font-size: 1.3rem; color: #e8e8e8; font-weight: 400; margin: 0;">H1 2024</h3>
           </div>
           <div class="timeline-content" id="h1-2024-content" style="display: none; padding-left: 1rem; border-left: 1px solid #2a2a2a; margin-left: 0.5rem;">
-            {% assign all_pubs_2024 = site.publications | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
+            {% assign all_pubs_2024 = site.publications | where: "peer_reviewed", true | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
             {% for pub in all_pubs_2024 %}
               {% assign pub_year_2024 = pub.date | date: '%Y' | plus: 0 %}
               {% assign pub_month_2024 = pub.date | date: '%m' | plus: 0 %}
               {% if pub_year_2024 == 2024 and pub_month_2024 >= 1 and pub_month_2024 < 7 %}
-              {% if pub.title contains "Large content" or pub.title contains "Text-to-hand" %}
+              {% if pub.title contains "Large content" or pub.title contains "HanDiffuser" %}
               <div class="timeline-item" style="background: #1a1a1a; padding: 1.2rem; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #2a2a2a;">
                 <h4 style="font-size: 1.1rem; color: #e8e8e8; margin-bottom: 0.4rem; font-weight: 400; line-height: 1.4;">
                   {{ pub.title }}

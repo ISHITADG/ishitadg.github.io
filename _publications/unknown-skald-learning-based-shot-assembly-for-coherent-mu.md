@@ -1,5 +1,6 @@
 ---
 layout: publication
+published: false
 title: "Skald: Learning-based shot assembly for coherent multi-shot video creation"
 authors: "CY Lu, MM Tanjim, I Dasgupta, S Sarkhel, G Wu, S Mitra, S Chaterji"
 venue: ""

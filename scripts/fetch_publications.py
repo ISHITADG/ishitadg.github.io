@@ -156,7 +156,7 @@ def fetch_publications():
 
 
 def generate_markdown(pub, index):
-    """Generate Jekyll markdown file for a publication."""
+    """Generate an unpublished draft pending publication verification."""
     # Create a safe filename from title
     safe_title = re.sub(r'[^\w\s-]', '', pub['title']).strip()
     safe_title = re.sub(r'[-\s]+', '-', safe_title)
@@ -180,6 +180,7 @@ def generate_markdown(pub, index):
     
     content = f"""---
 layout: publication
+published: false
 title: "{pub['title']}"
 authors: "{authors}"
 venue: "{pub['venue']}"
@@ -202,7 +203,7 @@ date: {date_str}
 
 
 def save_publications(publications):
-    """Save publications as markdown files."""
+    """Save new Scholar drafts without replacing existing curated entries."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     
     # Clear existing publications (optional - comment out if you want to keep manual edits)
@@ -216,6 +217,8 @@ def save_publications(publications):
         try:
             filename, content = generate_markdown(pub, i)
             filepath = OUTPUT_DIR / filename
+            if filepath.exists():
+                continue
             
             # Write file
             with open(filepath, 'w', encoding='utf-8') as f:

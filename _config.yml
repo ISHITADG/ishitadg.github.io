@@ -1,7 +1,7 @@
 # Site Settings
 title: "Ishita Dasgupta"
 name: "Ishita Dasgupta"
-description: "Research Scientist 2 | Data-Driven Workflows | Machine Learning | Adobe Research"
+description: "Research Scientist 2 | Data-Driven Multimodal Agents | Content Understanding, Creation & Evaluation | Adobe Research"
 url: "https://ISHITADG.github.io"
 baseurl: ""
 
@@ -68,7 +68,7 @@ navbar:
 
 # Footer
 footer:
-  copyright: "© 2025 Ishita Dasgupta"
+  copyright: "© 2026 Ishita Dasgupta"
   powered_by: "Powered by Jekyll & al-folio"
 
 # Exclude from processing

@@ -15,7 +15,7 @@ layout: default
       Research Scientist 2 at Adobe Research
     </p>
     <p class="hero-description" style="font-size: 1rem; max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.7; color: #b0b0b0; animation: fadeInUp 1.2s ease-out;">
-      Working on data-driven multimodal understanding and generation, advanced planning in MLLMs, and data-driven agents via dynamic planning
+      Data-driven multimodal agents for content understanding, creation, and improvement
     </p>
     <div class="hero-buttons" style="animation: fadeInUp 1.4s ease-out;">
       <a href="{{ '/publications/' | relative_url }}" class="btn btn-primary" style="margin: 0 10px; padding: 10px 24px; border-radius: 4px; text-decoration: none; display: inline-block; border: 1px solid #a8c5e0; color: #a8c5e0; font-weight: 400; transition: all 0.3s; font-size: 0.95rem;">
@@ -44,7 +44,7 @@ layout: default
         SVU 2025 Workshop
       </button>
       <button class="tab-btn" onclick="showTab('research')" style="padding: 12px 24px; background: none; border: none; border-bottom: 2px solid transparent; color: #808080; font-size: 0.95rem; font-weight: 400; cursor: pointer; transition: all 0.3s;">
-        Research Focus
+        Research Areas
       </button>
     </div>
 
@@ -54,16 +54,7 @@ layout: default
       <!-- Recent Publications Tab -->
       <div id="tab-publications" class="tab-content active" style="display: block;">
         <div class="publications-list" style="display: grid; gap: 1.5rem;">
-          {% assign all_pubs = site.publications | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
-          {% assign h2_2025_pubs = "" | split: "," %}
-          {% for pub in all_pubs %}
-            {% assign pub_year = pub.date | date: '%Y' | plus: 0 %}
-            {% assign pub_month = pub.date | date: '%m' | plus: 0 %}
-            {% if pub_year == 2025 and pub_month >= 7 and pub_month <= 12 %}
-              {% assign h2_2025_pubs = h2_2025_pubs | push: pub %}
-            {% endif %}
-          {% endfor %}
-          {% assign sorted_pubs = h2_2025_pubs %}
+          {% assign sorted_pubs = site.publications | where: "peer_reviewed", true | where_exp: "pub", "pub.date != nil" | sort: 'date' | reverse %}
           {% for pub in sorted_pubs limit: 5 %}
           <div class="publication-card" style="background: #1a1a1a; padding: 1.5rem; border-radius: 4px; border-left: 2px solid #a8c5e0; border: 1px solid #2a2a2a; transition: border-color 0.3s;">
             <h3 style="font-size: 1.1rem; color: #e8e8e8; margin-bottom: 0.5rem; font-weight: 400; line-height: 1.5;">
@@ -93,7 +84,7 @@ layout: default
             {% endif %}
             {% if pub.link %}
             <a href="{{ pub.link }}" target="_blank" style="color: #a8c5e0; text-decoration: none; font-weight: 400; font-size: 0.85rem; border-bottom: 1px solid transparent; transition: border-color 0.3s;">
-              View on Google Scholar →
+              View Published Paper →
             </a>
             {% endif %}
           </div>
@@ -166,39 +157,20 @@ layout: default
         </div>
       </div>
 
-      <!-- Research Focus Tab -->
+      <!-- Research Areas Tab -->
       <div id="tab-research" class="tab-content" style="display: none;">
         <div style="display: grid; gap: 1.5rem;">
-          
-          <div style="background: #1a1a1a; padding: 2rem; border-radius: 4px; border: 1px solid #2a2a2a; border-left: 2px solid #a8c5e0;">
-            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #e8e8e8; font-weight: 400;">🎥 Short Video Understanding</h3>
-            <p style="line-height: 1.7; color: #b0b0b0; font-size: 0.95rem; margin-bottom: 1rem;">
-              My research focuses on understanding and analyzing short-form videos, which are characterized by unique editing techniques, narrative structures, and engagement patterns. Through papers like "SmartEdit" and "SKALD", I explore how models can understand editing patterns, engagement factors, and shot assembly.
-            </p>
+          {% assign research_areas = site.data.research_themes | where: "category", "core" %}
+          {% for area in research_areas %}
+          <div class="research-area-card" style="background: #1a1a1a; padding: 2rem; border-radius: 4px; border: 1px solid #2a2a2a; border-left: 2px solid #a8c5e0;">
+            <p style="color: #c4a8d8; font-size: 0.85rem; margin-bottom: 0.75rem;">{{ area.label | escape }}</p>
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #e8e8e8; font-weight: 400;">{{ area.title | escape }}</h3>
             <p style="line-height: 1.7; color: #b0b0b0; font-size: 0.95rem;">
-              This work is applied to content creation workflows, where understanding short video structures helps optimize creative decisions and improve video creation processes.
+              {{ area.description | escape }}
             </p>
+            <a href="{{ '/publications/' | relative_url }}#{{ area.id }}" style="display: inline-block; margin-top: 1rem; color: #a8c5e0; text-decoration: none; font-size: 0.9rem;">Explore associated papers &rarr;</a>
           </div>
-
-          <div style="background: #1a1a1a; padding: 2rem; border-radius: 4px; border: 1px solid #2a2a2a; border-left: 2px solid #c4a8d8;">
-            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #e8e8e8; font-weight: 400;">📊 Data-Driven Multimodal Understanding</h3>
-            <p style="line-height: 1.7; color: #b0b0b0; font-size: 0.95rem; margin-bottom: 1rem;">
-              I work on training models to understand multimodal data and using those insights to optimize content creation workflows. This includes developing systems that can reflect on engagement patterns and determine optimal content styles and formats based on user requests and performance data.
-            </p>
-            <p style="line-height: 1.7; color: #b0b0b0; font-size: 0.95rem;">
-              Through "VISIAR" and other work, I explore how vision and language can be integrated for multimodal understanding and generation, applied to content creation workflows to enable data-informed decision-making.
-            </p>
-          </div>
-
-          <div style="background: #1a1a1a; padding: 2rem; border-radius: 4px; border: 1px solid #2a2a2a; border-left: 2px solid #d4b5b5;">
-            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #e8e8e8; font-weight: 400;">🤖 Dynamic Planning in Agents/MLLMs</h3>
-            <p style="line-height: 1.7; color: #b0b0b0; font-size: 0.95rem; margin-bottom: 1rem;">
-              I develop data-driven agents with advanced planning capabilities, exploring how Multimodal Large Language Models (MLLMs) can use dynamic planning to optimize workflows. This includes systems that can adaptively plan content creation strategies based on data insights and user requirements.
-            </p>
-            <p style="line-height: 1.7; color: #b0b0b0; font-size: 0.95rem;">
-              These agents leverage dynamic planning to create variations for different creative types, optimize content styles that resonate better with audiences, and generate content while maintaining stylistic consistency—all applied to content creation workflows.
-            </p>
-          </div>
+          {% endfor %}
         </div>
       </div>
 

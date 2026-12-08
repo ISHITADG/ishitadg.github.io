@@ -4,6 +4,9 @@ title: "SKALD: Learning-Based Shot Assembly for Coherent Multi-Shot Video Creati
 authors: "CY Lu, MM Tanjim, I Dasgupta, S Sarkhel, G Wu, S Mitra, S Chaterji"
 venue: "ICCV 2025"
 year: 2025
+peer_reviewed: true
+research_theme: evaluation-feedback
+short_title: "SKALD"
 citations: 0
 link: "https://openaccess.thecvf.com/content/ICCV2025/html/Lu_SKALD_Learning-Based_Shot_Assembly_for_Coherent_Multi-Shot_Video_Creation_ICCV_2025_paper.html"
 image: "/assets/img/skald-learning-based-shot-assembly.png"

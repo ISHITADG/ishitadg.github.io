@@ -1,0 +1,29 @@
+- id: performance-grounded-understanding
+  title: "Performance-Grounded Content Understanding"
+  label: "Understand"
+  category: core
+  description: "Connect multimodal content with audience behavior and engagement, and turn those signals into interpretable insights and recommendations for content improvement."
+
+- id: agentic-creation
+  title: "Agentic Planning, Creation & Modification"
+  label: "Plan & Create"
+  category: core
+  description: "Translate creative intent into structured plans, visual stories, and controllable video generation. This work connects multimodal reasoning and multi-agent planning with human-preference-guided creation."
+
+- id: evaluation-feedback
+  title: "Content Quality & Reliable Evaluation"
+  label: "Evaluate & Improve"
+  category: core
+  description: "Measure coherence and output quality using learned scoring methods and human judgments. This includes evaluating shot assembly and making reliable inferences when human feedback is missing or correlated."
+
+- id: multimodal-foundations
+  title: "Multimodal Models & Efficient Systems"
+  label: "Enabling Foundations"
+  category: supporting
+  description: "Model and systems research supporting creative workflows: controllable image generation and efficient on-device execution of video-language pipelines."
+
+- id: multimedia-systems
+  title: "Multimedia Delivery & Sensing"
+  label: "Earlier Research"
+  category: earlier
+  description: "My earlier work on multimedia systems studied how content-centric networking can improve live video experiences and the delivery of weather-sensing data."

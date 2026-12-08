@@ -1,5 +1,6 @@
 ---
 layout: publication
+published: false
 title: "A penalty goes a long way: Measuring lexical diversity in synthetic texts under prompt-influenced length variations"
 authors: "V Deshpande, I Dasgupta, U Bhattacharya, S Sarkhel, S Mitra, ..."
 venue: ""

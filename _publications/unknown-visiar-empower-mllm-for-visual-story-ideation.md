@@ -1,5 +1,6 @@
 ---
 layout: publication
+published: false
 title: "VISIAR: Empower MLLM for visual story ideation"
 authors: "Z Xia, S Sarkhel, M Tanjim, S Petrangeli, I Dasgupta, Y Chen, J Xu, D Liu, ..."
 venue: ""

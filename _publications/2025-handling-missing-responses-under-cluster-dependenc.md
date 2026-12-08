@@ -1,14 +1,17 @@
 ---
 layout: publication
 title: "Handling Missing Responses under Cluster Dependence with Applications to Language Model Evaluation"
-authors: "Z Zeng, D Arbour, A Feller, I Dasgupta, AR Sinha, EH Kennedy"
+authors: "Zhenghao Zeng, David Arbour, Avi Feller, Ishita Dasgupta, Atanu Sinha, Edward H. Kennedy"
 venue: "NeurIPS 2025"
 year: 2025
+peer_reviewed: true
+research_theme: evaluation-feedback
+short_title: "Reliable LLM Evaluation"
 citations: 0
-link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=okBrMn8AAAAJ&sortby=pubdate&citation_for_view=okBrMn8AAAAJ:_FxGoFyzp5QC"
-arxiv: "https://arxiv.org/abs/2510.20928"
+link: "https://proceedings.neurips.cc/paper_files/paper/2025/hash/51b81a56ec2c9dbc0649d44fb49ddb27-Abstract-Conference.html"
+doi: "10.52202/085713-1890"
 image: "/assets/img/neurips-handling-missing-responses.png"
-date: 2025-11-01
+date: 2025-12-01
 ---
 
 ## Abstract
@@ -17,5 +20,5 @@ Human annotations play a crucial role in evaluating the performance of GenAI mod
 
 ## Links
 
-- [arXiv](https://arxiv.org/abs/2510.20928)
-- [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=okBrMn8AAAAJ&sortby=pubdate&citation_for_view=okBrMn8AAAAJ:_FxGoFyzp5QC)
+- [Published paper (NeurIPS proceedings)](https://proceedings.neurips.cc/paper_files/paper/2025/hash/51b81a56ec2c9dbc0649d44fb49ddb27-Abstract-Conference.html)
+- [Proceedings PDF](https://proceedings.neurips.cc/paper_files/paper/2025/file/51b81a56ec2c9dbc0649d44fb49ddb27-Paper-Conference.pdf)

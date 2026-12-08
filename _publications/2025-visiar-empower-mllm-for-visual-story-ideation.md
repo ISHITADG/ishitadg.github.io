@@ -1,13 +1,16 @@
 ---
 layout: publication
 title: "VISIAR: Empower MLLM for visual story ideation"
-authors: "Z Xia, S Sarkhel, M Tanjim, S Petrangeli, I Dasgupta, Y Chen, J Xu, D Liu, ..."
+authors: "Zhaoyang Xia, Somdeb Sarkhel, Mehrab Tanjim, Stefano Petrangeli, Ishita Dasgupta, Yuxiao Chen, Jinxuan Xu, Di Liu, Saayan Mitra, Dimitris N. Metaxas"
 venue: "ACL Findings 2025"
 year: 2025
+peer_reviewed: true
+research_theme: agentic-creation
+short_title: "VISIAR"
 citations: 0
 link: "https://aclanthology.org/2025.findings-acl.945/"
 image: "/assets/img/visiar1.png"
-date: 2025-08-01
+date: 2025-07-01
 ---
 
 ## Abstract
